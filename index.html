@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anil, Salesforce developer</title>
+<meta name="description" content="Anil is a senior Salesforce developer in Hyderabad working in Apex, Lightning Web Components and integration.">
+<meta property="og:title" content="Anil, senior Salesforce developer">
+<meta property="og:description" content="Apex, Lightning Web Components and integration, from Hyderabad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anil281.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a63b5'/%3E%3Cpath d='M9 23a5 5 0 0 1-.6-10A7 7 0 0 1 21 11a6 6 0 0 1 2 12z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Telugu:wght@700&family=Anek+Devanagari:wght@700&family=Red+Hat+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:#0d2036; --sun:#ffc21a; --coral:#ff5b3a;
+  --page:light-dark(#fff,#0b1b2e); --text:light-dark(#0d2036,#eaf3fb);
+  --soft:light-dark(#4a5d72,#a9bdd1);
+  --panel:light-dark(#eaf6ff,#12304c);
+  --blue:light-dark(#29b4f2,#0b6ba6); --onblue:light-dark(#07203a,#f2faff);
+  --code:#0d2036;
+  /* sky: dusk until the script sets the real hour */
+  --top:#1c4a86;--mid:#b9566c;--low:#ffcf70;--cl:#ffe2cf;--cs:#e28a78;
+  --far:#7d4a66;--near:#1d1f45;--sl:#f2a66b;--ss:#8f4a50;--win:.8;--star:.1;
+  --gut:max(5vw,18px,(100vw - 1240px)/2);
+  --head:"Anek Latin","Avenir Next","Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}*{min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--text);font:400 17px/1.55 var(--head);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-stretch:125%;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,60px)}
+h3{font-size:22px;line-height:1.15}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:var(--gut)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(18px,1.6vw,21px);margin-top:18px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+button,input,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:6px 22px 4px;border:0;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;background:var(--sun);color:var(--ink);transition:transform .18s}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+
+/* hero */
+.hero{position:relative;height:clamp(660px,92svh,980px);overflow:clip;color:#fff;isolation:isolate;
+  background:linear-gradient(var(--top) 8%,var(--mid) 62%,var(--low) 90%)}
+.hero>svg,.hero>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stars{opacity:var(--star);z-index:-4}
+.disc{position:absolute;width:clamp(70px,9vw,128px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;z-index:-3;background:#fff3c9}
+.disc.moon{background:radial-gradient(circle at 34% 38%,#c9d8ea 0 9%,#0000 10%),radial-gradient(circle at 62% 64%,#c9d8ea 0 13%,#0000 14%),#f3f8ff;scale:.7}
+.scene{z-index:-1}
+.wires{z-index:-2}
+nav{position:absolute;inset:0 0 auto;padding:18px var(--gut);display:flex;gap:clamp(12px,2.4vw,34px);align-items:center;z-index:5}
+nav a{text-decoration:none;font-weight:600;padding:10px 0;font-size:clamp(15px,1.3vw,17px)}
+nav a:first-child{font-stretch:125%;font-weight:800;font-size:24px;margin-right:auto}
+nav a:not(:first-child):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.hello{position:absolute;left:var(--gut);top:15%;width:min(44%,600px);z-index:4}
+.hello h1{font-size:clamp(50px,7.4vw,116px);line-height:.92;letter-spacing:-.025em}
+.hello p{font-size:clamp(18px,1.75vw,24px);line-height:1.4;margin:22px 0 26px;font-weight:500}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.cloud{position:absolute;width:clamp(150px,17vw,262px);text-decoration:none;color:var(--ink);z-index:3;transition:translate .25s}
+.cloud:hover{translate:0 -8px}
+.cloud svg{display:block;width:100%;overflow:visible;animation:drift 9s ease-in-out infinite alternate}
+.cloud:nth-of-type(2) svg{animation-duration:12s;animation-direction:alternate-reverse}
+.cloud:nth-of-type(3) svg{animation-duration:14s}
+.cloud text{font:800 30px var(--head);font-stretch:112%;text-anchor:middle;fill:var(--ink)}
+@keyframes drift{from{transform:translateX(-7px)}to{transform:translateX(9px)}}
+.c1{left:46%;top:27%}.c2{left:62%;top:8%}.c3{left:81%;top:33%}
+.sign{position:absolute;left:var(--gut);bottom:5.5%;z-index:3;width:clamp(230px,25vw,370px)}
+.board{position:relative;z-index:1;background:var(--sun);color:#17120a;border:4px solid #17120a;outline:5px solid var(--sun);border-radius:4px;padding:12px 14px 8px;text-align:center;font-weight:800;line-height:1.1}
+.board div{display:flex;justify-content:center;gap:1.1em;font-size:clamp(17px,1.7vw,24px);font-family:"Anek Telugu","Anek Devanagari",var(--head);font-weight:700;line-height:1.35}
+.board strong{display:block;font-stretch:118%;font-size:clamp(23px,2.5vw,36px);overflow-wrap:anywhere}
+.sign::before,.sign::after{content:"";position:absolute;top:20%;bottom:-70px;width:12px;background:linear-gradient(90deg,#e9e4d6 55%,#a49c88 55%)}
+.sign::before{left:14%}.sign::after{right:14%}
+
+/* ground */
+.ground{background:var(--near);color:#fff;transition:background .3s;position:relative;z-index:2}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:18px var(--gut);font-weight:600}
+.clock label{font-size:18px}
+.clock input{flex:1 1 220px;accent-color:var(--sun);min-height:44px;max-width:640px;cursor:grab}
+.clock .btn{min-height:44px;font-size:16px;padding-inline:16px}
+.about{padding-top:clamp(36px,5vw,72px)}
+.about .say{font-size:clamp(26px,3.7vw,50px);line-height:1.16;font-weight:600;max-width:24em;text-wrap:pretty}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(36px,5vw,72px)}
+.three h3{color:var(--sun);font-size:28px;margin-bottom:10px}
+.three ul{list-style:none;margin:0;padding:0;font-size:18px}
+.three li{padding:7px 0 5px;border-top:1px solid #ffffff38}
+
+/* apex */
+.dial{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;align-items:center;margin:36px 0 28px}
+.dial output{font-stretch:125%;font-weight:800;font-size:clamp(60px,9vw,132px);line-height:.85;font-variant-numeric:tabular-nums;min-width:2.05em}
+.dial label{font-size:19px;font-weight:600}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--coral)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.way{display:flex;flex-direction:column}
+.way>p{min-height:1.6em;font-weight:600;margin-top:10px}
+.meter{position:relative;height:34px;background:var(--panel);border-radius:6px;margin-top:14px;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:#1d8fd6;border-radius:6px 0 0 6px;min-width:4px}
+.meter::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px solid var(--text)}
+.over .meter i{background:var(--coral)}
+.over>p{color:light-dark(#c22a0c,#ff9a80)}
+pre{margin:16px 0 0;flex:1;background:var(--code);color:#dcebf8;border-radius:12px;padding:20px;overflow-x:auto;font:400 14px/1.65 "Red Hat Mono",ui-monospace,Menlo,monospace;tab-size:2}
+pre b{font-weight:600;color:#ffc21a}pre em{font-style:normal;color:#8fdcff}pre s{text-decoration:none;color:#9bb1c6}pre u{text-decoration:none;color:#ffa38d}
+.key{font-size:15px;color:var(--soft);margin-top:18px}
+
+/* lwc */
+.lwc{background:var(--blue);color:var(--onblue)}
+.try{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:40px;align-items:stretch}
+c-welcome-board{display:flex;flex-direction:column;gap:18px;background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,2.6vw,34px);box-shadow:14px 14px 0 #07203a}
+c-welcome-board label{font-weight:700;display:block}
+c-welcome-board input{display:block;width:100%;height:52px;border:2px solid var(--ink);border-radius:10px;padding:4px 14px 0;font-size:19px;margin-top:6px;background:#fff;color:var(--ink)}
+c-welcome-board .board{margin:auto 5px;padding-block:22px 16px}
+c-welcome-board .fired{font:400 14px/1.5 "Red Hat Mono",ui-monospace,monospace;background:#eaf6ff;border-radius:8px;padding:12px 14px;margin-top:auto;overflow-wrap:anywhere;max-width:none}
+.files{display:flex;flex-direction:column}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:44px;border:0;border-radius:10px 10px 0 0;padding:4px 14px 0;font-weight:600;font-size:16px;background:#07203a30;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--code);color:#fff}
+.files pre{margin:0;border-radius:0 12px 12px 12px;min-height:390px}
+
+/* integration */
+.flow{background:var(--sun);color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 10px;align-items:center}
+.picks button{min-height:48px;padding:5px 20px 3px;border:2px solid var(--ink);border-radius:12px;background:none;font-weight:700;cursor:pointer}
+.picks button[aria-pressed=true]{background:var(--ink);color:#fff}
+.picks label{display:flex;gap:10px;align-items:center;min-height:48px;font-weight:600;margin-left:8px;cursor:pointer}
+.picks input{width:22px;height:22px;accent-color:#c22a0c}
+.why{font-size:19px;min-height:3.1em}
+.line{position:relative;list-style:none;margin:86px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.line::before{content:"";position:absolute;left:12.5%;right:12.5%;top:12px;height:10px;background:repeating-linear-gradient(90deg,#0d2036 0 5px,#0000 5px 18px),linear-gradient(#0000 2px,#0d2036 2px 4px,#0000 4px 6px,#0d2036 6px 8px,#0000 8px)}
+.line li{position:relative;text-align:center;padding:52px 14px 0}
+.line li::before{content:"";position:absolute;left:50%;top:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--sun);border:6px solid var(--ink)}
+.line li.done::before{background:var(--ink)}
+.line li.stop::before{background:#fff;border-color:#c22a0c}
+.line p{margin:8px auto 0;max-width:26ch;font-size:17px;line-height:1.42}
+.line li.stop h3{color:#a11f06}
+.line li.train{position:absolute;padding:0;top:-46px;left:12.5%;width:112px;margin-left:-56px;transition:left .85s cubic-bezier(.5,0,.3,1),top .85s cubic-bezier(.5,0,.3,1);z-index:2}
+.line li.train::before{display:none}
+.train svg{display:block;width:100%}
+.send{margin-top:34px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.send .btn{background:var(--ink);color:#fff}
+.send p{font-weight:600}
+
+/* contact */
+.bye{position:relative;overflow:clip;background:linear-gradient(#1c4a86,#ad4a60 80%,#f0a060);color:#fff;padding-bottom:0}
+.bye .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px;align-items:end}
+.bye .txt{padding-bottom:clamp(56px,8vw,120px)}
+.bye .go{margin-top:28px}
+.bye svg{display:block;width:100%;--sl:#f2a66b;--ss:#8f4a50;--low:#ffc890;--near:#1d1f45}
+footer{background:#1d1f45;color:#fff;padding:18px var(--gut);font-size:16px}
+.extra{display:grid;gap:18px;margin-top:44px}
+[hidden]{display:none!important}
+
+@media(max-width:860px){
+  .pair,.try,.bye .in{grid-template-columns:minmax(0,1fr)}
+  .files pre{min-height:0}
+  .bye svg{max-width:320px;margin:auto}.bye .txt{padding-bottom:20px}
+}
+@media(max-width:760px){
+  .hero{height:clamp(780px,100svh,900px)}
+  .hello{top:92px;width:auto;right:18px}
+  .hello p{margin:14px 0 18px}
+  nav a:not(:first-child){font-size:15px}
+  .cloud{width:126px}.c1{left:2%;top:46%}.c2{left:33%;top:39.5%}.c3{left:66%;top:42%}
+  .sign{width:214px;left:18px;bottom:4%}
+  .three{grid-template-columns:minmax(0,1fr)}
+  .dial{grid-template-columns:minmax(0,1fr)}
+  .line{grid-template-columns:minmax(0,1fr);margin-top:30px;padding-left:74px;gap:26px}
+  .line::before{left:28px;right:auto;top:20px;bottom:60px;width:10px;height:auto;background:repeating-linear-gradient(#0d2036 0 5px,#0000 5px 18px),linear-gradient(90deg,#0000 2px,#0d2036 2px 4px,#0000 4px 6px,#0d2036 6px 8px,#0000 8px)}
+  .line li{text-align:left;padding:4px 0 0}
+  .line li::before{left:-58px;margin:0}
+  .line p{margin-left:0;max-width:none}
+  .line li.train{left:-1px;top:0;margin:0;width:68px}
+  .picks label{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="puff" viewBox="0 0 300 160">
+    <clipPath id="pc"><path d="M58 148a44 44 0 0 1-6-87 62 62 0 0 1 112-30 50 50 0 0 1 76 34 42 42 0 0 1 4 83z"/></clipPath>
+    <g clip-path="url(#pc)">
+      <rect width="300" height="160" fill="var(--cs)"/>
+      <path d="M0 0H300V118c-30 18-62-2-88 8-30 12-58-6-84 4-40 14-80-8-128-14z" fill="var(--cl)"/>
+    </g>
+  </symbol>
+  <symbol id="charminar" viewBox="0 0 400 560" overflow="visible">
+    <!-- rear minarets -->
+    <g fill="var(--ss)">
+      <path d="M126 250V128h20v122zM254 250V128h20v122z"/><path d="M121 196h30v7h-30zM249 196h30v7h-30zM121 146h30v7h-30zM249 146h30v7h-30z"/>
+      <path d="M124 128c-6-16 4-24 12-34 8 10 18 18 12 34zM252 128c-6-16 4-24 12-34 8 10 18 18 12 34z"/><path d="M135 78h2v20h-2zM263 78h2v20h-2z"/>
+    </g>
+    <!-- upper gallery -->
+    <path d="M92 232H308V276H92z" fill="var(--sl)"/><path d="M92 232H128V276H92z" fill="var(--ss)" opacity=".45"/>
+    <path d="M92 232v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8z" fill="var(--sl)"/>
+    <g fill="var(--ss)" id="arches1"><path d="M112 272v-18q0-6 8-12 8 6 8 12v18zM140 272v-18q0-6 8-12 8 6 8 12v18zM168 272v-18q0-6 8-12 8 6 8 12v18zM196 272v-18q0-6 8-12 8 6 8 12v18zM224 272v-18q0-6 8-12 8 6 8 12v18zM252 272v-18q0-6 8-12 8 6 8 12v18zM280 272v-18q0-6 8-12 8 6 8 12v18z"/></g>
+    <!-- main block -->
+    <path d="M78 276H322V560H78z" fill="var(--sl)"/>
+    <path d="M78 276H132V560H78z" fill="var(--ss)" opacity=".5"/>
+    <path d="M70 272H330V284H70zM78 336H322V344H78z" fill="var(--ss)"/>
+    <path d="M70 270H330V275H70z" fill="var(--sl)"/>
+    <path fill="var(--ss)" d="M100 330v-22q0-6 9-13 9 7 9 13v22zM130 330v-22q0-6 9-13 9 7 9 13v22zM160 330v-22q0-6 9-13 9 7 9 13v22zM191 330v-22q0-6 9-13 9 7 9 13v22zM222 330v-22q0-6 9-13 9 7 9 13v22zM252 330v-22q0-6 9-13 9 7 9 13v22zM282 330v-22q0-6 9-13 9 7 9 13v22z"/>
+    <!-- great arch -->
+    <path d="M116 560V364H284V560z" fill="none" stroke="var(--ss)" stroke-width="4"/>
+    <path d="M128 560V454c0-42 44-54 72-84 28 30 72 42 72 84V560z" fill="var(--ss)"/>
+    <path d="M144 560V462c0-36 34-46 56-70 22 24 56 34 56 70V560z" fill="var(--low)"/>
+    <path d="M144 560V462c0-36 34-46 56-70-14 28-32 44-32 78v90z" fill="var(--ss)" opacity=".55"/>
+    <path d="M222 560v-52q0-10 9-18 9 8 9 18v52z" fill="var(--ss)" opacity=".5"/>
+    <circle cx="142" cy="386" r="8" fill="var(--ss)"/><circle cx="258" cy="386" r="8" fill="var(--ss)"/>
+    <!-- front minarets -->
+    <g id="mn">
+      <path d="M58 560L62 104H90L94 560z" fill="var(--sl)"/>
+      <path d="M58 560L62 104H73L72 560z" fill="var(--ss)"/>
+      <path d="M50 270h52l-5 14H55zM52 196h48l-5 13H57zM54 128h44l-5 12H59z" fill="var(--ss)"/>
+      <path d="M50 262h52v8H50zM52 188h48v8H52zM54 120h44v8H54z" fill="var(--sl)"/>
+      <path d="M52 350h48v6H52zM54 440h45v6H54z" fill="var(--ss)" opacity=".7"/>
+      <path d="M64 104c-12-22 4-34 12-50 8 16 24 28 12 50z" fill="var(--sl)"/>
+      <path d="M64 104c-12-22 4-34 12-50-3 18-8 30-3 50z" fill="var(--ss)"/>
+      <path d="M75 26h2.6v30H75z" fill="var(--sl)"/><circle cx="76.300" cy="38" r="4" fill="var(--sl)"/>
+    </g>
+    <use href="#mn" x="248"/>
+  </symbol>
+</svg>
+
+<header class="hero" id="top">
+  <svg class="stars" id="stars" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900"></svg>
+  <div class="disc" id="disc" aria-hidden="true" style="left:78%;top:70%"></div>
+  <canvas class="wires" id="wires" aria-hidden="true"></canvas>
+  <svg class="scene" id="scene" viewBox="-85 0 1507 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Hyderabad skyline with the Charminar, office towers and a cable bridge">
+    <g id="hills"></g>
+    <g id="cityfar"></g>
+    <g id="bridge"></g>
+    <g id="citynear"></g>
+    <g id="mon"><use href="#charminar" width="400" height="560"/></g>
+    <path d="M-1500 826H4000V900H-1500z" fill="var(--near)"/>
+  </svg>
+
+  <nav aria-label="Main">
+    <a href="#top">Anil</a><a href="#apex">Apex</a><a href="#lwc">LWC</a><a href="#integration">Integration</a><a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hello">
+    <h1>Hi, I’m Anil.</h1>
+    <p>I’m a senior Salesforce developer in Hyderabad. I build with Apex, Lightning Web Components and integration.</p>
+    <div class="go"><a class="btn" href="#apex">See how I work</a><a class="btn ghost" href="https://github.com/anil281">GitHub</a></div>
+  </div>
+
+  <a class="cloud c1" href="#apex"><svg viewBox="0 0 300 160"><use href="#puff"/><text x="150" y="108">Apex</text></svg></a>
+  <a class="cloud c2" href="#lwc"><svg viewBox="0 0 300 160"><use href="#puff"/><text x="150" y="108">LWC</text></svg></a>
+  <a class="cloud c3" href="#integration"><svg viewBox="0 0 300 160"><use href="#puff"/><text x="150" y="108">Integration</text></svg></a>
+
+  <div class="sign"><div class="board"><div><span lang="te">స్వాగతం</span><span lang="hi">स्वागत है</span></div><strong data-welcome>Welcome</strong></div></div>
+</header>
+
+<main>
+<div class="ground">
+  <div class="clock">
+    <label for="hour" id="clocktext">Hyderabad time</label>
+    <input type="range" id="hour" min="0" max="1439" step="5" value="1100">
+    <button class="btn" id="now" type="button" hidden>Back to now</button>
+  </div>
+  <section class="band about"><div class="in">
+    <p class="say">I write the Apex behind the org, the components people click on, and the integrations that connect Salesforce to everything around it.</p>
+    <div class="three" id="skills"></div>
+    <div class="extra" id="extra" hidden></div>
+  </div></section>
+</div>
+
+<section class="band" id="apex"><div class="in">
+  <h2>Apex has to work for 200 records, not one</h2>
+  <p class="lead">A trigger can receive up to 200 records at once, and Salesforce allows 100 SOQL queries in a synchronous transaction. Move the slider to see which version survives.</p>
+  <div class="dial">
+    <output id="recs" for="records">140</output>
+    <div><label for="records">records saved together</label><input type="range" id="records" min="1" max="200" value="140"></div>
+  </div>
+  <div class="pair">
+    <div class="way" id="loop">
+      <h3>Query inside the loop</h3>
+      <div class="meter"><i></i></div><p role="status"></p>
+      <pre data-lang="apex">for (Opportunity opp : Trigger.new) {
+  Account acc = [
+    SELECT Id, OwnerId
+    FROM Account
+    WHERE Id = :opp.AccountId
+  ];
+  opp.OwnerId = acc.OwnerId;
+}</pre>
+    </div>
+    <div class="way" id="bulk">
+      <h3>One query for the whole batch</h3>
+      <div class="meter"><i></i></div><p></p>
+      <pre data-lang="apex">Set&lt;Id> ids = new Set&lt;Id>();
+for (Opportunity opp : Trigger.new) {
+  ids.add(opp.AccountId);
+}
+Map&lt;Id, Account> accounts = new Map&lt;Id, Account>([
+  SELECT Id, OwnerId FROM Account WHERE Id IN :ids
+]);
+for (Opportunity opp : Trigger.new) {
+  Account acc = accounts.get(opp.AccountId);
+  if (acc != null) opp.OwnerId = acc.OwnerId;
+}</pre>
+    </div>
+  </div>
+  <p class="key">The upright line on each bar is the 100-query limit. Both snippets run in a before-insert trigger on Opportunity.</p>
+</div></section>
+
+<section class="band lwc" id="lwc"><div class="in">
+  <h2>A component you can try right here</h2>
+  <p class="lead">Type your name. The component updates itself and fires an event, and the welcome sign at the top of this page listens for it. This one is a plain web component, the browser standard that LWC is built on. The files show how it looks as LWC.</p>
+  <div class="try">
+    <c-welcome-board></c-welcome-board>
+    <div class="files">
+      <div class="tabs" role="tablist" aria-label="Component files"></div>
+      <pre id="file" role="tabpanel" tabindex="0"></pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="band flow" id="integration"><div class="in">
+  <h2>Every integration needs a plan for failure</h2>
+  <p class="lead">Pick a pattern and send a message down the line. Then break it and send another.</p>
+  <div class="picks" id="picks"><label><input type="checkbox" id="broken"> Something goes wrong</label></div>
+  <p class="why" id="why"></p>
+  <ol class="line" id="line"></ol>
+  <div class="send"><button class="btn" id="send" type="button">Send a message</button><p id="result" role="status"></p></div>
+</div></section>
+
+<section class="band bye" id="contact"><div class="in">
+  <div class="txt">
+    <h2>Thanks for stopping by</h2>
+    <p class="lead">If you’re working on something in Salesforce, or just want to compare notes on Apex, come and say hello.</p>
+    <div class="go" id="links"></div>
+  </div>
+  <svg viewBox="40 20 320 540" aria-hidden="true"><use href="#charminar" width="400" height="560"/></svg>
+</div></section>
+</main>
+<footer>Anil, Hyderabad</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   YOUR DETAILS. Edit this block. Anything left empty stays hidden.
+------------------------------------------------------------------- */
+const PROFILE = {
+  github: 'https://github.com/anil281',
+  linkedin: '',      // 'https://www.linkedin.com/in/...'
+  trailhead: '',     // 'https://www.salesforce.com/trailblazer/...'
+  email: '',         // this page is public, so only add one you want seen
+  certifications: [],// ['Platform Developer I', 'Platform Developer II']
+  experience: [],    // [{ role: 'Senior Developer', company: '...', years: '2022 to now' }]
+  skills: {
+    'Apex': ['Triggers and handler classes', 'Queueable, Batch and Scheduled jobs', 'SOQL and governor limits', 'Test classes'],
+    'LWC': ['Reusable components', 'Wire service and Apex calls', 'Events between components', 'Lightning Data Service'],
+    'Integration': ['REST and SOAP APIs', 'Named Credentials and OAuth', 'Platform Events', 'Bulk data loads']
+  }
+};
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const el = (tag, text, attrs = {}) => { const n = document.createElement(tag); if (text) n.textContent = text; for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* ---------- profile ---------- */
+for (const [name, items] of Object.entries(PROFILE.skills)) {
+  const box = el('div'); box.append(el('h3', name));
+  const ul = el('ul'); items.forEach(i => ul.append(el('li', i))); box.append(ul); $('#skills').append(box);
+}
+if (PROFILE.certifications.length || PROFILE.experience.length) {
+  const x = $('#extra'); x.hidden = false;
+  if (PROFILE.certifications.length) x.append(el('p', 'Certified: ' + PROFILE.certifications.join(', ')));
+  PROFILE.experience.forEach(e => x.append(el('p', `${e.role}, ${e.company} (${e.years})`)));
+}
+[['GitHub', PROFILE.github], ['LinkedIn', PROFILE.linkedin], ['Trailhead', PROFILE.trailhead], ['Email me', PROFILE.email && 'mailto:' + PROFILE.email]]
+  .filter(l => l[1]).forEach(([t, href], i) => $('#links').append(el('a', t, { class: i ? 'btn ghost' : 'btn', href })));
+
+/* ---------- the city ---------- */
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const lit = [];
+const tower = (x, w, h, fill, base = 830) => {
+  let s = `<path d="M${x} ${base}V${base - h}h${w}V${base}z" fill="${fill}"/>`;
+  const roof = rnd();
+  if (roof > .6) s += `<path d="M${x + w * .3} ${base - h}v-14h${w * .4}v14z" fill="${fill}"/>`;
+  if (roof < .22) s += `<path d="M${x + w / 2 - 1} ${base - h}v-34h2v34z" fill="${fill}"/>`;
+  for (let yy = base - h + 14; yy < base - 24; yy += 19) for (let xx = x + 9; xx < x + w - 12; xx += 15)
+    if (rnd() > .52) s += `<path d="M${xx} ${yy}h7v9h-7z" fill="#ffdf94" opacity="var(--win)"/>`;
+  return s;
+};
+let far = '', near = '';
+for (let x = -900; x < 3000;) { const w = 52 + rnd() * 60; far += tower(Math.round(x), Math.round(w), Math.round(70 + rnd() * 170), 'var(--far)'); x += w + rnd() * 22; }
+for (let x = -900; x < 3000;) { const w = 60 + rnd() * 70; if (x < 440 || x > 1560) near += tower(Math.round(x), Math.round(w), Math.round(34 + rnd() * 92), 'var(--mix)'); x += w + 8 + rnd() * 60; }
+$('#cityfar').innerHTML = far;
+/* the round office tower */
+let round = '<path d="M590 830V560q70-26 140 0V830z" fill="var(--mix)"/><path d="M632 548v-30h56v30z" fill="var(--mix)"/>';
+for (let y = 588; y < 810; y += 24) round += `<path d="M590 ${y}q70-22 140 0v9q-70-22-140 0z" fill="#ffdf94" opacity="calc(.12 + var(--win)*.8)"/>`;
+$('#citynear').innerHTML = near + round;
+/* cable bridge */
+let br = '<path d="M1180 782H1760V794H1180z" fill="var(--mix)"/><path d="M1330 830L1340 560h10L1360 830zM1590 830L1600 560h10L1620 830z" fill="var(--mix)"/><g stroke="var(--mix)" stroke-width="2">';
+for (const c of [1345, 1605]) for (let i = 1; i <= 8; i++) br += `<path d="M${c} ${566 + i * 8}L${c - i * 16} 784M${c} ${566 + i * 8}L${c + i * 16} 784"/>`;
+$('#bridge').innerHTML = br + '</g>';
+$('#hills').innerHTML = '<path d="M-1500 830V720C-900 640-500 700-160 660S300 700 620 640s560 60 900 10 700 20 1100-20 700 60 1380 40V830z" fill="var(--far)" opacity=".45"/>';
+let st = '';
+for (let i = 0; i < 190; i++) {
+  const x = rnd() * 1440, y = rnd() * 620, r = .6 + rnd() * 1.5;
+  if (x < 950 && y > 20 && y < 330 || x < 720 && y < 500) continue; /* keep stars out from behind the text */
+  st += `<circle cx="${x.toFixed()}" cy="${y.toFixed()}" r="${r.toFixed(1)}" fill="#fff"/>`;
+}
+$('#stars').innerHTML = st;
+
+/* ---------- sky by the hour ---------- */
+const K = ['top', 'mid', 'low', 'cl', 'cs', 'far', 'mix', 'near', 'sl', 'ss'];
+const night = ['#061a33', '#0c3459', '#1d5f80', '#a9c4e2', '#5f82ad', '#0f3553', '#0a2540', '#05121f', '#ffcf7a', '#8a5526'];
+const day = ['#0759a8', '#1c84cf', '#c8edfb', '#ffffff', '#b4daf3', '#6fb3d9', '#3f86b5', '#0f3a62', '#f7dfb6', '#c2935c'];
+const sky = [
+  [0, night, 1, 1], [5, night, .9, .9],
+  [6.3, ['#1b5594', '#4a80b3', '#ffc79e', '#fff0e4', '#f3ab90', '#7391ad', '#46688a', '#16324f', '#f8cda4', '#a06d5a'], .35, .05],
+  [8.5, day, 0, 0], [16, day, 0, 0],
+  [18, ['#1c4a86', '#a94f6b', '#ffcf70', '#ffe2cf', '#e28a78', '#7d4a66', '#4d3259', '#1d1f45', '#f2a66b', '#8f4a50'], .75, .08],
+  [19.4, night, 1, .9], [24, night, 1, 1]
+];
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, t) => { const p = hex(a), q = hex(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * t)).join(' ')})`; };
+const hydNow = () => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()); const g = t => +p.find(x => x.type === t).value; return g('hour') * 60 + g('minute'); };
+let live = true;
+const paint = min => {
+  const h = min / 60, i = sky.findIndex((s, n) => n && h <= s[0]), a = sky[i - 1], b = sky[i], t = (h - a[0]) / (b[0] - a[0]);
+  const r = document.documentElement.style;
+  K.forEach((k, n) => r.setProperty('--' + k, blend(a[1][n], b[1][n], t)));
+  r.setProperty('--win', (a[2] + (b[2] - a[2]) * t).toFixed(2)); r.setProperty('--star', (a[3] + (b[3] - a[3]) * t).toFixed(2));
+  const sun = h >= 5.6 && h <= 18.6, p = sun ? (h - 5.6) / 13 : ((h + 24 - 18.6) % 24) / 11, small = innerWidth < 761;
+  const d = $('#disc'); d.classList.toggle('moon', !sun);
+  d.style.left = (small ? 12 + p * 76 : 50 + p * 46) + '%';
+  d.style.top = (small ? 88 - Math.sin(p * Math.PI) * 28 : 90 - Math.sin(p * Math.PI) * 74) + '%';
+  const hh = Math.floor(h) % 24;
+  $('#clocktext').textContent = `${live ? 'It’s' : 'Sky at'} ${hh % 12 || 12}:${String(min % 60).padStart(2, '0')} ${hh < 12 ? 'am' : 'pm'} in Hyderabad`;
+};
+const slider = $('#hour');
+const tick = () => { if (live) { const m = hydNow(); slider.value = m; paint(m); } };
+slider.addEventListener('input', () => { live = false; $('#now').hidden = false; paint(+slider.value); });
+$('#now').addEventListener('click', () => { live = true; $('#now').hidden = true; tick(); });
+tick(); setInterval(tick, 20000);
+
+/* ---------- frame the scene, and run messages between city and clouds ---------- */
+const hero = $('.hero'), cv = $('#wires'), cx = cv.getContext('2d');
+let paths = [], view = {}, shown = true;
+const fit = () => {
+  const w = hero.clientWidth, h = hero.clientHeight, vw = 900 * w / h, k = clamp((vw - 520) / 800, 0, 1);
+  const x0 = 1000 - vw * (.5 + .22 * k), s = .68 + .32 * k, dx = (1 - k) * 34;
+  $('#scene').setAttribute('viewBox', `${x0} 0 ${vw} 900`);
+  $('#mon').setAttribute('transform', `translate(${1000 - 200 * s + dx} ${832 - 560 * s}) scale(${s})`);
+  const dpr = Math.min(2, devicePixelRatio || 1); cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const q = h / 900, pt = (x, y) => [(x - x0) * q, y * q], R = hero.getBoundingClientRect();
+  const c = [...document.querySelectorAll('.cloud')].map(n => { const b = n.getBoundingClientRect(); return [b.left - R.left + b.width / 2, b.top - R.top + b.height * .6]; });
+  const mL = pt(1000 + dx - 124 * s, 832 - 530 * s), mR = pt(1000 + dx + 124 * s, 832 - 530 * s), tw = pt(660, 520), by = pt(1345, 560);
+  paths = [[tw, c[0]], [mL, c[0]], [mL, c[1]], [mR, c[1]], [mR, c[2]], [by, c[2]], [c[0], c[1]], [c[1], c[2]]].map(([a, b], i) =>
+    ({ a, b, m: [(a[0] + b[0]) / 2 + (i % 2 ? 34 : -34), Math.min(a[1], b[1]) + Math.abs(a[1] - b[1]) * .35 - (i > 5 ? 50 : 10)], o: i * .37 }));
+  view = { w, h }; draw(1800);
+};
+const at = (p, t) => [0, 1].map(i => (1 - t) ** 2 * p.a[i] + 2 * (1 - t) * t * p.m[i] + t * t * p.b[i]);
+function draw(ms) {
+  cx.clearRect(0, 0, view.w, view.h);
+  for (const p of paths) {
+    cx.beginPath(); cx.moveTo(...p.a); cx.quadraticCurveTo(...p.m, ...p.b); cx.strokeStyle = 'rgba(255,255,255,.5)'; cx.lineWidth = 1.5; cx.stroke();
+    for (let n = 0; n < 2; n++) {
+      const t = (ms / 3600 + p.o + n / 2) % 1;
+      for (let g = 5; g >= 0; g--) { const [x, y] = at(p, Math.max(0, t - g * .018)); cx.beginPath(); cx.arc(x, y, 5 - g * .7, 0, 7); cx.fillStyle = g ? `rgba(255,194,26,${.5 - g * .08})` : '#ffc21a'; cx.fill(); }
+    }
+  }
+}
+const loop = ms => { if (shown && !still.matches) draw(ms); requestAnimationFrame(loop); };
+const heroSize = new ResizeObserver(() => { fit(); paint(+slider.value); }); heroSize.observe(hero);
+const heroSeen = new IntersectionObserver(e => { shown = e[0].isIntersecting; }); heroSeen.observe(hero);
+requestAnimationFrame(loop);
+
+/* ---------- code colouring ---------- */
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rx = /(\/\/[^\n]*)|('[^'\n]*'|"[^"\n]*")|\b(for|new|if|null|import|from|export|default|class|extends|return|get|this|SELECT|FROM|WHERE|IN)\b|\b(Set|Map|Id|Account|Opportunity|Trigger|LightningElement|CustomEvent)\b/g;
+const colour = s => { let out = '', i = 0; for (const m of s.matchAll(rx)) { out += esc(s.slice(i, m.index)); const t = m[1] ? 's' : m[2] ? 'u' : m[3] ? 'b' : 'em'; out += `<${t}>${esc(m[0])}</${t}>`; i = m.index + m[0].length; } return out + esc(s.slice(i)); };
+document.querySelectorAll('pre[data-lang]').forEach(p => { p.innerHTML = colour(p.textContent); });
+
+/* ---------- apex slider ---------- */
+const recs = $('#records');
+const limits = () => {
+  const n = +recs.value, bad = n > 100; $('#recs').textContent = n;
+  $('#loop').classList.toggle('over', bad);
+  $('#loop i').style.width = n / 2 + '%'; $('#bulk i').style.width = '.5%';
+  $('#loop p').textContent = bad ? 'LimitException: Too many SOQL queries: 101' : `${n} of 100 queries used`;
+  $('#bulk p').textContent = '1 of 100 queries used';
+};
+recs.addEventListener('input', limits); limits();
+
+/* ---------- welcome board component ---------- */
+customElements.define('c-welcome-board', class extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = `<label for="visitor">Your name<input id="visitor" maxlength="18" autocomplete="off" placeholder="Type it here"></label>
+      <div class="board"><div><span lang="te">స్వాగతం</span><span lang="hi">स्वागत है</span></div><strong data-welcome>Welcome</strong></div>
+      <p class="fired">Waiting for the first namechange event</p>`;
+    this.querySelector('input').addEventListener('input', e => {
+      const name = e.target.value.trim();
+      this.querySelector('.fired').textContent = `namechange → { name: ${JSON.stringify(name)} }`;
+      this.dispatchEvent(new CustomEvent('namechange', { detail: { name }, bubbles: true }));
+    });
+  }
+});
+document.addEventListener('namechange', e => document.querySelectorAll('[data-welcome]').forEach(n => { n.textContent = e.detail.name ? `Welcome, ${e.detail.name}` : 'Welcome'; }));
+
+const FILES = {
+'welcomeBoard.html': `<template>
+  <lightning-card title="Welcome board">
+    <div class="slds-var-p-around_medium">
+      <lightning-input
+        label="Your name"
+        value={name}
+        max-length="18"
+        onchange={handleChange}>
+      </lightning-input>
+      <p class="board">{greeting}</p>
+    </div>
+  </lightning-card>
+</template>`,
+'welcomeBoard.js': `import { LightningElement } from 'lwc';
+
+export default class WelcomeBoard extends LightningElement {
+  name = '';
+
+  get greeting() {
+    return this.name ? \`Welcome, \${this.name}\` : 'Welcome';
+  }
+
+  handleChange(event) {
+    this.name = event.detail.value.trim();
+    // the parent decides what to do with it
+    this.dispatchEvent(new CustomEvent('namechange', {
+      detail: { name: this.name }
+    }));
+  }
+}`,
+'welcomeBoard.js-meta.xml': `<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle
+  xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>66.0</apiVersion>
+  <isExposed>true</isExposed>
+  <targets>
+    <target>lightning__HomePage</target>
+    <target>lightning__AppPage</target>
+  </targets>
+</LightningComponentBundle>`};
+const tabs = $('.tabs');
+const openFile = name => { $('#file').innerHTML = colour(FILES[name]); [...tabs.children].forEach(b => b.setAttribute('aria-selected', b.textContent === name)); };
+Object.keys(FILES).forEach(n => { const b = el('button', n, { type: 'button', role: 'tab', 'aria-controls': 'file' }); b.addEventListener('click', () => openFile(n)); tabs.append(b); });
+openFile('welcomeBoard.js');
+
+/* ---------- integration line ---------- */
+const ROUTES = {
+  'REST callout': {
+    why: 'Salesforce asks another system for something and needs the answer. The callout runs in a Queueable job, so nobody waits on a spinner.',
+    ok: [['Record saved', 'The trigger queues a job and lets the user carry on.'], ['Named Credential', 'Adds the endpoint and the login. No secrets in code.'], ['Other system', 'Answers 200 with its own ID for the record.'], ['Record updated', 'That ID is stored, so the next sync finds the match.']],
+    bad: { at: 2, text: 'Answers 503. The job queues itself again with a longer delay each time.', end: 'Delivered on retry. The user never saw the outage.' }, end: 'Delivered. One callout, one update.'
+  },
+  'Platform event': {
+    why: 'Salesforce announces that something happened and doesn’t need a reply. Any number of systems can listen.',
+    ok: [['Order shipped', 'The change is saved in Salesforce.'], ['Event published', 'Set to publish after commit, so a rollback sends nothing.'], ['Event bus', 'Holds the event for up to 72 hours.'], ['Subscribers', 'Each one reads the event at its own pace.']],
+    bad: { at: 3, text: 'One is offline. It comes back and replays from the last event it handled.', end: 'Delivered late, but nothing was lost.' }, end: 'Delivered to everyone listening.'
+  },
+  'Bulk load': {
+    why: 'A large file arrives from outside. Bulk API 2.0 splits the rows into batches and works through them in the background.',
+    ok: [['Warehouse export', 'A CSV with an external ID on every row.'], ['Bulk job', 'Takes the upload and splits it into batches.'], ['Upsert', 'Matches on external ID: updates what exists, creates what doesn’t.'], ['Results', 'Lists every row that succeeded or failed.']],
+    bad: { at: 2, text: 'Some rows fail validation. They are fixed and only those rows are sent again.', end: 'Finished on the second run, with no duplicates.' }, end: 'Finished in one run.'
+  }
+};
+let route = 'REST callout', run = 0;
+const line = $('#line'), broken = $('#broken');
+const TRAIN = '<svg viewBox="0 0 112 52"><path d="M6 8h82q18 4 20 30v4H6z" fill="#0a63b5"/><path d="M6 30h101q1 5 1 12H6z" fill="#07407a"/><path d="M14 14h16v12H14zM36 14h16v12H36zM58 14h16v12H58zM81 14h8q9 3 12 12H81z" fill="#dff4ff"/><circle cx="24" cy="44" r="6" fill="#0d2036"/><circle cx="44" cy="44" r="6" fill="#0d2036"/><circle cx="74" cy="44" r="6" fill="#0d2036"/><circle cx="94" cy="44" r="6" fill="#0d2036"/></svg>';
+const place = i => { const t = line.querySelector('.train'), li = line.querySelectorAll('li.s')[i]; if (innerWidth < 761) { t.style.left = ''; t.style.top = li.offsetTop + 2 + 'px'; } else { t.style.top = ''; t.style.left = 12.5 + i * 25 + '%'; } };
+const showRoute = () => {
+  run++; const r = ROUTES[route]; $('#why').textContent = r.why; line.textContent = '';
+  const t = el('li', '', { class: 'train', 'aria-hidden': 'true' }); t.innerHTML = TRAIN; t.style.padding = 0;
+  r.ok.forEach(([h, p], i) => { const li = el('li', '', { class: 's' }); const hit = broken.checked && r.bad.at === i; if (hit) li.classList.add('stop'); li.append(el('h3', h), el('p', hit ? r.bad.text : p)); line.append(li); });
+  line.append(t); place(0); $('#result').textContent = '';
+  document.querySelectorAll('#picks button').forEach(b => b.setAttribute('aria-pressed', b.textContent === route));
+};
+const wait = ms => new Promise(r => setTimeout(r, still.matches ? 0 : ms));
+const send = async () => {
+  showRoute(); const me = run, r = ROUTES[route], stops = [...line.querySelectorAll('li.s')];
+  $('#result').textContent = 'On its way';
+  for (let i = 0; i < 4; i++) {
+    place(i); await wait(950); if (me !== run) return;
+    if (broken.checked && r.bad.at === i) { $('#result').textContent = 'Held up, trying again'; await wait(1700); if (me !== run) return; }
+    stops[i].classList.remove('stop'); stops[i].classList.add('done');
+  }
+  $('#result').textContent = broken.checked ? r.bad.end : r.end;
+};
+Object.keys(ROUTES).reverse().forEach(n => { const b = el('button', n, { type: 'button' }); b.addEventListener('click', () => { route = n; showRoute(); }); $('#picks').prepend(b); });
+broken.addEventListener('change', showRoute); $('#send').addEventListener('click', send);
+addEventListener('resize', () => place(0)); showRoute();
+}
+</script>
+</body>
+</html>
